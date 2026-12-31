@@ -1,0 +1,19 @@
+{
+  "type": "https://api.example.org/problems/stale",
+  "title": "Stale object version",
+  "status": 409,
+  "detail": "Stale version: expected 4",
+  "instance": "/objects/Project/p1",
+  "@context": "https://api.example.org/context",
+  "expectedVersion": 4,
+  "reason": "stale",
+  "retryable": false,
+  "currentVersion": null,
+  "fields": ["name", { "@id": "https://api.example.org/fields/owner", "name": "owner" }],
+  "conflict": {
+    "@id": "https://api.example.org/objects/Project/p1",
+    "@type": "Project",
+    "status": "open",
+    "owner": { "@id": "https://api.example.org/objects/User/u1", "type": "User" }
+  }
+}
