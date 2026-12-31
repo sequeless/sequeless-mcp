@@ -5,8 +5,8 @@ It is a TypeScript package for npm, named `@sequeless/mcp`.
 
 ## Use it
 
-The package is not published yet, so `npx` cannot fetch it today. The `init` command is built, and the
-server is not: the entry that `init` writes starts nothing until the server is added.
+The package is not published yet, so `npx` cannot fetch it today. The `init` command and the
+server are built: the entry that `init` writes starts the server.
 
 Run `init` in your project:
 
