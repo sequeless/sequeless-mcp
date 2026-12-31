@@ -99,11 +99,15 @@ async function readDocument(http: HttpPort, url: string, name: string): Promise<
 
 /** The target of the Link header with the apiDocumentation relation. */
 function linkedDocumentation(header: string | undefined, base: string): string | undefined {
-  for (const [, target, parameters] of (header ?? '').matchAll(/<([^>]*)>([^<]*)/g)) {
-    const rel = /;\s*rel\s*=\s*(?:"([^"]*)"|([^\s;,]+))/i.exec(parameters ?? '');
+  // Each link starts at a "<". A split reads a long header in linear time, unlike one pattern.
+  for (const link of (header ?? '').split('<').slice(1)) {
+    const end = link.indexOf('>');
+    if (end < 0) continue;
+    const target = link.slice(0, end);
+    const rel = /;\s*rel\s*=\s*(?:"([^"]*)"|([^\s;,]+))/i.exec(link.slice(end + 1));
     const relations = (rel?.[1] ?? rel?.[2])?.split(/\s+/);
-    if (relations?.includes(HYDRA + 'apiDocumentation') && URL.canParse(target!, base)) {
-      return new URL(target!, base).href;
+    if (relations?.includes(HYDRA + 'apiDocumentation') && URL.canParse(target, base)) {
+      return new URL(target, base).href;
     }
   }
   return undefined;
