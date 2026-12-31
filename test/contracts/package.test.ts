@@ -46,8 +46,8 @@ test('the package does not depend on zod, directly or in any list of its depende
   expect([...names, ...bundled]).not.toContain('zod');
 });
 
-test('the package depends on jsonld with the range ~8.3.3', () => {
-  expect(manifest().dependencies?.['jsonld']).toBe('~8.3.3');
+test('the package depends on jsonld at exactly 9.0.0', () => {
+  expect(manifest().dependencies?.['jsonld']).toBe('9.0.0');
 });
 
 test('the package has no runtime dependency other than the MCP SDK and jsonld', () => {
