@@ -310,7 +310,8 @@ stores the object even when its caller is gone. The stub is not part of the pack
 
 ### What is known without a host
 
-These were measured on Linux, with the packed tarball run through `npx` and an add in flight:
+These were measured on Linux, with the packed tarball run through `npx` and an add in flight. They are not
+verified on a host:
 
 - When only standard input closes, the server does not exit at once. It stays until the request to the API
   ends, then exits with code 0, and it sends no answer. So the stub logs `answered 201` although no answer
@@ -318,13 +319,17 @@ These were measured on Linux, with the packed tarball run through `npx` and an a
 - SIGINT, SIGTERM and SIGHUP, sent to the process group, stop the server at once. The stub logs
   `caller closed the connection before the answer`.
 
-So the line `answered 201` alone does not show that the host waited. Compare the times.
+So a `201` in the stub log does not prove that the host waited. Compare the times.
 
 ### Steps
 
 Use the tarball of `npm pack`, run through `npx`, because a user starts the published package that way. The
 steps use port 4010 and a delay of 20 seconds (`--port`, `--delay`). Keep the delay below
 `SEQUELESS_MCP_TIMEOUT`, which is 30 seconds by default.
+
+To run a tarball with `npx`, name it with `--package=`, then name the command: `npx -y --package=<tarball>
+sequeless-mcp`. With the bare path, `npx -y <tarball>`, the shell tries to run the file and fails with
+`Permission denied`.
 
 1. In terminal 1, at the root of this repository, start the stub and leave it running:
 
