@@ -47,6 +47,7 @@ make verify
 
 ## Documentation
 
+- [Architecture decisions](docs/architecture.md)
 - [Contributing](CONTRIBUTING.md)
 - [Glossary](GLOSSARY.md)
 
