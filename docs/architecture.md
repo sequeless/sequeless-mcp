@@ -205,6 +205,23 @@ These points go beyond the proposal:
   always prints the reminder, as a condition.
 - **Values.** An empty option value is wrong usage. The entry point is not checked further.
 
+## Core helpers
+
+Four modules in `src/core/internal` hold the rules that every later step of the core uses. They are pure,
+except that expansion calls the loader it is given.
+
+| Module | What it gives | Decision |
+|---|---|---|
+| `jsonld.ts` | `expand`, `refuseDocuments` and the readers `nodes`, `one`, `string`, `integer`, `boolean`, `id` and `types`. | 2, 4 |
+| `template.ts` | `parseTemplate` and `expandTemplate`. | 3 |
+| `cursor.ts` | `pageAt`, with pages of 50. | 8 |
+| `problem.ts` | `shapeProblem`, `transportError` and `withoutAtKeys`. | 9 |
+
+- **Loader.** `expand` takes the loader from its caller and fails without one, because the library's own loader fetches. `jsonld-module.d.ts` declares the few parts of `jsonld` in use, since the library ships no types.
+- **Readers.** They take a missing node as well as a missing property, so calls chain. `id` and `types` read a node itself. An IRI-valued property is read with `id(one(node, property))`. A list is read like repeated values. `integer` takes a whole JSON number only and coerces nothing.
+- **Templates.** A template with no prefix is expanded first and then resolved, so `{id}` names a sibling of the document and `{?q}` queries the document itself. A path expression after a prefix that stops inside the host name, such as `https://{x}`, is unsupported. A value of `null`, or a number that is not finite, is an error like an object.
+- **Problems.** A body is a problem document only when its media type is `application/problem+json` and it holds a JSON object. Other JSON, such as a framework's own error body, can name a path, so none of it is passed on. A problem document with no usable title gets "The request failed." and keeps its detail.
+
 ## Kept from the proposal
 
 Two rules of the proposal are easy to lose in a rewrite. Each needs a test.
