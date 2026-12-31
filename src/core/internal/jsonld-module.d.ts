@@ -1,4 +1,4 @@
-// jsonld 8 ships no types, and the package takes no dependency for them. This declares what is used.
+// jsonld ships no types, and the package takes no dependency for them. This declares what is used.
 declare module 'jsonld' {
   const jsonld: {
     expand(

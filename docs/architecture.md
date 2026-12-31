@@ -21,8 +21,8 @@ a decision here.
 
 ### 2. JSON-LD
 
-- **Pin.** `jsonld` on the 8 line, written `~8.x.y` at the exact minor the lockfile holds on the day of setup. Version 9 is out and is not adopted. Renovate is told not to propose the major: `renovate.json` needs a second override, which disables major updates of `jsonld`. `renovate.json` holds it too. Moving to 9 is its own issue and pull request, started by reading the 9 changelog against the two tests below.
-- **Reason.** The prototype expands its discovery fixtures with 8.x. Those fixtures are written by hand. Its test on captured documents is skipped, because the captures are not in the repository. A major bump is a change of the one parser the whole package depends on, so it needs its own evidence.
+- **Pin.** `jsonld` at exactly `9.0.0`, with no range. Renovate is told not to propose a major: `renovate.json` holds a second override, which disables major updates of `jsonld`. Another major is its own issue and pull request, started by reading its changelog against the two tests below.
+- **Reason.** A major bump changes the one parser the whole package depends on, so it needs its own evidence. The package started on the 8 line, which the prototype used, and moved to 9 on a security advisory (see "The move to `jsonld` 9").
 - **Test that proves JSON-LD 1.1 expansion.** A fixture context uses features that exist only in 1.1: `"@version": 1.1`, a type-scoped context, a property-scoped context and `@protected`. The test expands the fixture and compares the output with the expected expanded document. A 1.0 processor either rejects the fixture or yields different output, so a downgrade fails the test. The processing mode is set to `json-ld-1.1` explicitly in the call and the test asserts that too.
 - **Test that proves remote context loading is refused.** The document loader passed to `expand` always rejects. Two cases:
   - A document whose `"@context"` is the URL of a local test server makes expansion fail. The server counts every request. The test asserts the failure and asserts that the server counted zero requests. See the testing rules.
@@ -245,7 +245,7 @@ These changes apply. Where the proposal or the repository setup page says otherw
 | Place | Proposal or setup says | This page |
 |---|---|---|
 | Template expansion | RFC 6570 level 4, an RFC 6570 library | Three forms, hand-written, no library (3) |
-| Runtime dependencies | MCP SDK, its schema library, JSON-LD processor, RFC 6570 library | `@modelcontextprotocol/server` 2.4.0 and `jsonld` 8.x only (1, 2, 3) |
+| Runtime dependencies | MCP SDK, its schema library, JSON-LD processor, RFC 6570 library | `@modelcontextprotocol/server` 2.4.0 and `jsonld` 9.0.0 only (1, 2, 3) |
 | Input shape for a value | `{"type": "string"}` and the like | A list or a scalar inside `properties`, as `api:multiple` says, plain at the envelope (5) |
 | MCP adapter | "The three tools on the MCP TypeScript SDK" | The low-level `Server`, raw JSON Schema, no zod (1) |
 | Tests of the MCP adapter | No output holds a URL, a method or a Hydra term | Input schemas and descriptions only (6) |
@@ -274,9 +274,23 @@ The GitHub release notes for 2.4.0, 2.5.0 and 2.6.0 were read. The notes of the 
 The rule is to move the pin only for a security fix or for a protocol feature that a host needs.
 Neither was found, so the pin stays. Read the notes again when the adapter is built (spec, delivery step 6).
 
-## Known advisory on the `jsonld` 8 line
+## The move to `jsonld` 9
 
-On 2026-12-31, `npm audit --omit=dev` reported advisories against `jsonld` 8.3.3. They come from its
-dependency `@digitalbazaar/http-client`, which uses `undici` 5. `jsonld` uses that client to load remote
-documents. Decision 2 refuses every remote load, so no call of this package should reach it. No code exists
-yet to prove that. The spec says to revisit the `jsonld` line when an advisory names it. That is its own issue.
+On 2026-12-31, `npm audit --omit=dev` reported 2 high and 2 moderate advisories with `jsonld` 8.3.3. They came
+from `@digitalbazaar/http-client` 3, which uses `undici` 5 and `@fastify/busboy`. Decision 2 refuses every remote
+load, so the package used none of the affected paths, but every installer received them. The spec moves off the
+8 line only on such an advisory, and the owner approved the move in
+[issue 2](https://github.com/sequeless/sequeless-mcp/issues/2).
+
+With `jsonld` 9.0.0 the same audit reports no findings. It resolves `@digitalbazaar/http-client` 4.4.0 and
+`undici` 6.29.2.
+
+The changelog entry for 9.0.0 names these breaking changes:
+
+- Node.js below 18 is dropped. This package requires 22.
+- Dependencies are upgraded: `@digitalbazaar/http-client` 4, `canonicalize` 2 and `rdf-canonize` 5.
+- Only the JavaScript canonicalisation of `rdf-canonize` is supported, and the `application/nquads` alias is
+  gone. This package only expands, so it uses neither.
+
+The two tests of decision 2 pass without a change. The default document loader of the library still fetches,
+so `expand` still requires a loader from its caller.
