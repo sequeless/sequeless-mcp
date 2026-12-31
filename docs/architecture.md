@@ -222,6 +222,30 @@ except that expansion calls the loader it is given.
 - **Templates.** A template with no prefix is expanded first and then resolved, so `{id}` names a sibling of the document and `{?q}` queries the document itself. A path expression after a prefix that stops inside the host name, such as `https://{x}`, is unsupported. A value of `null`, or a number that is not finite, is an error like an object.
 - **Problems.** A body is a problem document only when its media type is `application/problem+json` and it holds a JSON object. Other JSON, such as a framework's own error body, can name a path, so none of it is passed on. A problem document with no usable title gets "The request failed." and keeps its detail.
 
+## Catalogue and input shapes
+
+The core sends every request through `HttpPort` (`src/core/spi/http-port.ts`). The caller of the port sets
+the limit of each response. Header names are in lower case. A request with no complete response rejects
+with a `TransportError`. The adapter owns the token, the redirects and the timeout.
+
+`catalogue.ts` reads the two discovery documents, each with a limit of 4 MiB, and caches the operations.
+`input-shape.ts` builds the JSON Schema of an input and checks the keys of a given input.
+
+These points go beyond the proposal:
+
+- **Entry point class.** It is each class of the ApiDocumentation that is a type of the entry point. The
+  code names no `api:EntryPoint`.
+- **Left out.** An operation is also left out, with a warning, when it has no name, its link has no URI
+  template, its method is not GET, POST, PUT, PATCH or DELETE, the class of its body is not in the
+  ApiDocumentation, or an earlier operation has its name.
+- **Variables.** The template names the variables. A mapping gives the description and the required flag.
+- **Lost connection.** A discovery request that gets no response gives the title of the transport failure,
+  such as "The request timed out.", and not the read error of the document.
+- **Cache.** `no-store` on either document keeps the catalogue out of the cache. A rebuild that fails or
+  is not cached leaves an earlier catalogue until its time to live ends.
+- **Redirects.** The result of the port names no final URL, so relative IRIs resolve against the URL that
+  the core asked for.
+
 ## Kept from the proposal
 
 Two rules of the proposal are easy to lose in a rewrite. Each needs a test.
