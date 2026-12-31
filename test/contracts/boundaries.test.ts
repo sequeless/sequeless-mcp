@@ -22,36 +22,37 @@ function broken(fixture: string): string[] {
   return [...new Set(report.summary.violations.map((violation) => violation.rule.name))];
 }
 
-test('the dependency rules forbid src/core from importing an adapter or the MCP SDK', () => {
-  expect(broken('core-imports-adapter')).toEqual(['core-stays-inside']);
-  expect(broken('core-imports-sdk').sort()).toEqual([
-    'core-stays-inside',
-    'only-the-mcp-adapter-imports-the-sdk',
-  ]);
-});
-
-test('the dependency rules forbid src/core from importing a Node.js module', () => {
-  expect(broken('core-imports-node')).toEqual(['core-has-no-node-modules']);
-});
-
-test('the dependency rules forbid src/core/api and src/core/spi from importing src/core/internal', () => {
-  expect(broken('api-imports-internal')).toEqual(['ports-do-not-import-internal']);
-});
-
-test('the dependency rules let only the MCP adapter import the MCP SDK', () => {
-  expect(broken('adapter-imports-sdk')).toEqual(['only-the-mcp-adapter-imports-the-sdk']);
-});
-
-test('the dependency rules forbid any folder from importing src/cli.ts', () => {
-  expect(broken('imports-cli')).toEqual(['nothing-imports-the-cli']);
-});
-
-test('the dependency rules forbid an import of zod', () => {
-  expect(broken('imports-zod')).toEqual(['no-zod']);
-});
-
-test('the dependency rules accept the imports that the layers allow', () => {
-  expect(broken('allowed')).toEqual([]);
+// Each row: the contract, then the rules that each fixture must break.
+test.each<[string, Record<string, string[]>]>([
+  [
+    'the dependency rules forbid src/core from importing an adapter or the MCP SDK',
+    {
+      'core-imports-adapter': ['core-stays-inside'],
+      'core-imports-sdk': ['core-stays-inside', 'only-the-mcp-adapter-imports-the-sdk'],
+    },
+  ],
+  [
+    'the dependency rules forbid src/core from importing a Node.js module',
+    { 'core-imports-node': ['core-has-no-node-modules'] },
+  ],
+  [
+    'the dependency rules forbid src/core/api and src/core/spi from importing src/core/internal',
+    { 'api-imports-internal': ['ports-do-not-import-internal'] },
+  ],
+  [
+    'the dependency rules let only the MCP adapter import the MCP SDK',
+    { 'adapter-imports-sdk': ['only-the-mcp-adapter-imports-the-sdk'] },
+  ],
+  [
+    'the dependency rules forbid any folder from importing src/cli.ts',
+    { 'imports-cli': ['nothing-imports-the-cli'] },
+  ],
+  ['the dependency rules forbid an import of zod', { 'imports-zod': ['no-zod'] }],
+  ['the dependency rules accept the imports that the layers allow', { allowed: [] }],
+])('%s', (_contract, expected) => {
+  for (const [fixture, rules] of Object.entries(expected)) {
+    expect(broken(fixture).sort()).toEqual(rules);
+  }
 });
 
 const existing = join(root, 'src/core/api/index.ts');
