@@ -61,6 +61,12 @@ function existingFile(path: string): { path: string; text: string; mode: number 
   }
 }
 
+function summary(created: boolean, replaced: boolean, name: string, path: string): string {
+  if (created) return `Created ${path} with the server "${name}"`;
+  if (replaced) return `Replaced the server "${name}" in ${path}`;
+  return `Added the server "${name}" to ${path}`;
+}
+
 /** Runs `init` and returns the exit code. It reads no input, so it never asks a question. */
 export function runInit(args: string[], io: Io): number {
   let chosen: ReturnType<typeof options>;
@@ -82,13 +88,9 @@ export function runInit(args: string[], io: Io): number {
     }
     writeWhole(file?.path ?? path, merged.text, file?.mode);
 
-    const done =
-      file === undefined
-        ? `Created ${path} with the server "${name}"`
-        : merged.replaced
-          ? `Replaced the server "${name}" in ${path}`
-          : `Added the server "${name}" to ${path}`;
-    io.out(`${done}, with the entry point ${entrypoint}.`);
+    io.out(
+      `${summary(file === undefined, merged.replaced, name, path)}, with the entry point ${entrypoint}.`,
+    );
     io.out(
       'If the API needs a token, set the environment variable SEQUELESS_API_TOKEN before you start your MCP host. The file holds only its name.',
     );
