@@ -1,0 +1,12 @@
+{
+  "$comment": "keys that init does not know",
+  "mcpServers": {
+    "other": {
+      "command": "node",
+      "args": ["server.js", "--root", "${PROJECT_ROOT}"],
+      "env": { "OTHER_TOKEN": "${OTHER_TOKEN:-none}", "RETRIES": 3, "DEBUG": false, "PROXY": null }
+    },
+    "remote": { "type": "http", "url": "https://example.test/${REGION}/mcp" }
+  },
+  "extra": { "nested": [1, 2.5, { "deep": "${HOME}" }] }
+}
