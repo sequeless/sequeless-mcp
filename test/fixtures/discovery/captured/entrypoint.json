@@ -1,0 +1,583 @@
+{
+  "@context": {
+    "hydra": "http://www.w3.org/ns/hydra/core#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "api": "https://sequeless.org/ns/api#"
+  },
+  "@id": "/api/entrypoint",
+  "@type": ["hydra:Resource", "api:EntryPoint"],
+  "hydra:title": "Sequeless API",
+  "hydra:apiDocumentation": { "@id": "/api/doc" },
+  "api:Deliverable.browse": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Deliverable{?q,filter,sort,page,size,expand,facets}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "q",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Text to search for."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "filter",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. A filter expression."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "sort",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The sort order."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "page",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The page number."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "size",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The page size."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "expand",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Expand the listed relations."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "facets",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Comma-separated property names to count the objects of each value, for example state."
+      }
+    ]
+  },
+  "api:Deliverable.read": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Deliverable/{id}{?expand}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Deliverable."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "expand",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Expand the listed relations."
+      }
+    ]
+  },
+  "api:Deliverable.edit": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Deliverable/{id}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Deliverable."
+      }
+    ]
+  },
+  "api:Deliverable.delete": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Deliverable/{id}{?version}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Deliverable."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "version",
+        "hydra:required": true,
+        "rdfs:comment": "The version of the Deliverable that you read."
+      }
+    ]
+  },
+  "api:Person.browse": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Person{?q,filter,sort,page,size,expand,facets}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "q",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Text to search for."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "filter",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. A filter expression."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "sort",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The sort order."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "page",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The page number."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "size",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The page size."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "expand",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Expand the listed relations."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "facets",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Comma-separated property names to count the objects of each value, for example state."
+      }
+    ]
+  },
+  "api:Person.read": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Person/{id}{?expand}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Person."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "expand",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Expand the listed relations."
+      }
+    ]
+  },
+  "api:Person.add": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Person",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": []
+  },
+  "api:Person.edit": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Person/{id}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Person."
+      }
+    ]
+  },
+  "api:Person.delete": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Person/{id}{?version}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Person."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "version",
+        "hydra:required": true,
+        "rdfs:comment": "The version of the Person that you read."
+      }
+    ]
+  },
+  "api:Project.browse": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Project{?q,filter,sort,page,size,expand,facets}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "q",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Text to search for."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "filter",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. A filter expression."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "sort",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The sort order."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "page",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The page number."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "size",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The page size."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "expand",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Expand the listed relations."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "facets",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Comma-separated property names to count the objects of each value, for example state."
+      }
+    ]
+  },
+  "api:Project.read": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Project/{id}{?expand}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Project."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "expand",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Expand the listed relations."
+      }
+    ]
+  },
+  "api:Project.add": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Project",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": []
+  },
+  "api:Project.edit": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Project/{id}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Project."
+      }
+    ]
+  },
+  "api:Project.delete": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Project/{id}{?version}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Project."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "version",
+        "hydra:required": true,
+        "rdfs:comment": "The version of the Project that you read."
+      }
+    ]
+  },
+  "api:Project.fire.activate": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Project/{id}/transitions/activate",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Project."
+      }
+    ]
+  },
+  "api:Project.fire.close": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Project/{id}/transitions/close",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Project."
+      }
+    ]
+  },
+  "api:Project.fire.hold": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Project/{id}/transitions/hold",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Project."
+      }
+    ]
+  },
+  "api:Project.fire.resume": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Project/{id}/transitions/resume",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Project."
+      }
+    ]
+  },
+  "api:Task.browse": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Task{?q,filter,sort,page,size,expand,facets}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "q",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Text to search for."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "filter",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. A filter expression."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "sort",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The sort order."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "page",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The page number."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "size",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The page size."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "expand",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Expand the listed relations."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "facets",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Comma-separated property names to count the objects of each value, for example state."
+      }
+    ]
+  },
+  "api:Task.read": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Task/{id}{?expand}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Task."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "expand",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Expand the listed relations."
+      }
+    ]
+  },
+  "api:Task.add": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Task",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": []
+  },
+  "api:Task.edit": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Task/{id}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Task."
+      }
+    ]
+  },
+  "api:Task.delete": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/Task/{id}{?version}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the Task."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "version",
+        "hydra:required": true,
+        "rdfs:comment": "The version of the Task that you read."
+      }
+    ]
+  },
+  "api:WorkItem.browse": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/WorkItem{?q,filter,sort,page,size,expand,facets}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "q",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Text to search for."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "filter",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. A filter expression."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "sort",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The sort order."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "page",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The page number."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "size",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. The page size."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "expand",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Expand the listed relations."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "facets",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Comma-separated property names to count the objects of each value, for example state."
+      }
+    ]
+  },
+  "api:WorkItem.read": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/WorkItem/{id}{?expand}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the WorkItem."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "expand",
+        "hydra:required": false,
+        "rdfs:comment": "Optional. Expand the listed relations."
+      }
+    ]
+  },
+  "api:WorkItem.edit": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/WorkItem/{id}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the WorkItem."
+      }
+    ]
+  },
+  "api:WorkItem.delete": {
+    "@type": "hydra:IriTemplate",
+    "hydra:template": "/api/objects/WorkItem/{id}{?version}",
+    "hydra:variableRepresentation": "hydra:BasicRepresentation",
+    "hydra:mapping": [
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "id",
+        "hydra:required": true,
+        "rdfs:comment": "The id of the WorkItem."
+      },
+      {
+        "@type": "hydra:IriTemplateMapping",
+        "hydra:variable": "version",
+        "hydra:required": true,
+        "rdfs:comment": "The version of the WorkItem that you read."
+      }
+    ]
+  }
+}

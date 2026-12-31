@@ -1,0 +1,1978 @@
+{
+  "@context": {
+    "hydra": "http://www.w3.org/ns/hydra/core#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "api": "https://sequeless.org/ns/api#"
+  },
+  "@id": "/api/doc",
+  "@type": "hydra:ApiDocumentation",
+  "hydra:title": "Sequeless API",
+  "hydra:entrypoint": { "@id": "/api/entrypoint" },
+  "hydra:supportedClass": [
+    {
+      "@id": "https://sequeless.org/ns/ref#Deliverable",
+      "@type": "hydra:Class",
+      "hydra:title": "Deliverable",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Title",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#title",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "title"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Created At",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#createdAt",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#dateTime" }
+          },
+          "hydra:writable": false,
+          "api:name": "createdAt"
+        }
+      ]
+    },
+    {
+      "@id": "https://sequeless.org/ns/ref#Person",
+      "@type": "hydra:Class",
+      "hydra:title": "Person",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Name",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#name",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:required": true,
+          "hydra:writable": true,
+          "api:name": "name"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Email",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#email",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "email"
+        }
+      ]
+    },
+    {
+      "@id": "https://sequeless.org/ns/ref#Project",
+      "@type": "hydra:Class",
+      "hydra:title": "Project",
+      "rdfs:subClassOf": [
+        { "@id": "https://sequeless.org/ns/ref#Deliverable" },
+        { "@id": "https://sequeless.org/ns/ref#WorkItem" }
+      ],
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Title",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#title",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "title"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Has Task",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#hasTask",
+            "@type": "hydra:Link",
+            "rdfs:range": { "@id": "https://sequeless.org/ns/ref#Task" }
+          },
+          "hydra:writable": true,
+          "api:name": "hasTask"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Status",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#status",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "status"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Open Tasks",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#openTaskCount",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#integer" }
+          },
+          "hydra:writable": false,
+          "api:name": "openTaskCount"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Total Estimated Hours",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#totalEstimatedHours",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#decimal" }
+          },
+          "hydra:writable": false,
+          "api:name": "totalEstimatedHours"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Created At",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#createdAt",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#dateTime" }
+          },
+          "hydra:writable": false,
+          "api:name": "createdAt"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Owner",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#owner",
+            "@type": "hydra:Link",
+            "rdfs:range": { "@id": "https://sequeless.org/ns/ref#Person" }
+          },
+          "hydra:writable": true,
+          "api:name": "owner"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Description",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#description",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "description"
+        }
+      ]
+    },
+    {
+      "@id": "https://sequeless.org/ns/ref#Task",
+      "@type": "hydra:Class",
+      "hydra:title": "Task",
+      "rdfs:subClassOf": [
+        { "@id": "https://sequeless.org/ns/ref#Deliverable" },
+        { "@id": "https://sequeless.org/ns/ref#WorkItem" }
+      ],
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Title",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#title",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:required": true,
+          "hydra:writable": true,
+          "api:name": "title"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Status",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#status",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "status"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Priority",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#priority",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#integer" }
+          },
+          "hydra:writable": true,
+          "api:name": "priority"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Assigned To",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#assignedTo",
+            "@type": "hydra:Link",
+            "rdfs:range": { "@id": "https://sequeless.org/ns/ref#Person" }
+          },
+          "hydra:writable": true,
+          "api:name": "assignedTo"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Belongs To Project",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#belongsToProject",
+            "@type": "hydra:Link",
+            "rdfs:range": { "@id": "https://sequeless.org/ns/ref#Project" }
+          },
+          "hydra:writable": true,
+          "api:name": "belongsToProject"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Created At",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#createdAt",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#dateTime" }
+          },
+          "hydra:writable": false,
+          "api:name": "createdAt"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Estimated Hours",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#estimatedHours",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#decimal" }
+          },
+          "hydra:writable": true,
+          "api:name": "estimatedHours"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Due Date",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#dueDate",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#date" }
+          },
+          "hydra:writable": true,
+          "api:name": "dueDate"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Description",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#description",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "description"
+        }
+      ]
+    },
+    {
+      "@id": "https://sequeless.org/ns/ref#WorkItem",
+      "@type": "hydra:Class",
+      "hydra:title": "Work Item",
+      "rdfs:subClassOf": [{ "@id": "https://sequeless.org/ns/ref#Deliverable" }],
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Title",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#title",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "title"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Status",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#status",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "status"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Created At",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#createdAt",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#dateTime" }
+          },
+          "hydra:writable": false,
+          "api:name": "createdAt"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Description",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#description",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "description"
+        }
+      ]
+    },
+    {
+      "@id": "api:EntryPoint",
+      "@type": "hydra:Class",
+      "hydra:title": "Sequeless API entry point",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Browse Deliverable",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Deliverable.browse",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Deliverable.browse",
+                "hydra:title": "Browse Deliverable",
+                "hydra:description": "Browse the Deliverable.",
+                "hydra:method": "GET",
+                "hydra:returns": { "@id": "hydra:Collection" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The requested page"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "An invalid filter/sort/facet property or operator"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Read a Deliverable",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Deliverable.read",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Deliverable.read",
+                "hydra:title": "Read a Deliverable",
+                "hydra:description": "Read the Deliverable.",
+                "hydra:method": "GET",
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Deliverable" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The matching object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "An unknown relationship in expand, more than three names, or more than 200 related objects"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Edit a Deliverable",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Deliverable.edit",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Deliverable.edit",
+                "hydra:title": "Edit a Deliverable",
+                "hydra:description": "Edit the Deliverable. Replaces all of its properties. Send the version you read.",
+                "hydra:method": "PUT",
+                "hydra:expects": { "@id": "api:Deliverable.EditRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Deliverable" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The updated object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A structural/SHACL validation failure, or a body/If-Match version mismatch"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a body version nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Delete a Deliverable",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Deliverable.delete",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Deliverable.delete",
+                "hydra:title": "Delete a Deliverable",
+                "hydra:description": "Delete the Deliverable. Send the version you read. If it is stale, read the object again and confirm before you delete.",
+                "hydra:method": "DELETE",
+                "hydra:possibleStatus": [
+                  { "@type": "hydra:Status", "hydra:statusCode": 204, "hydra:title": "Deleted" },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A version parameter and an If-Match header that differ"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a version parameter nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Browse Person",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Person.browse",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Person.browse",
+                "hydra:title": "Browse Person",
+                "hydra:description": "Browse the Person.",
+                "hydra:method": "GET",
+                "hydra:returns": { "@id": "hydra:Collection" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The requested page"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "An invalid filter/sort/facet property or operator"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Read a Person",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Person.read",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Person.read",
+                "hydra:title": "Read a Person",
+                "hydra:description": "Read the Person.",
+                "hydra:method": "GET",
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Person" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The matching object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "An unknown relationship in expand, more than three names, or more than 200 related objects"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Add a Person",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Person.add",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Person.add",
+                "hydra:title": "Add a Person",
+                "hydra:description": "Add the Person.",
+                "hydra:method": "POST",
+                "hydra:expects": { "@id": "api:Person.AddRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Person" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 201,
+                    "hydra:title": "The created object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A structural or SHACL validation failure"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Edit a Person",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Person.edit",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Person.edit",
+                "hydra:title": "Edit a Person",
+                "hydra:description": "Edit the Person. Replaces all of its properties. Send the version you read.",
+                "hydra:method": "PUT",
+                "hydra:expects": { "@id": "api:Person.EditRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Person" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The updated object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A structural/SHACL validation failure, or a body/If-Match version mismatch"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a body version nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Delete a Person",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Person.delete",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Person.delete",
+                "hydra:title": "Delete a Person",
+                "hydra:description": "Delete the Person. Send the version you read. If it is stale, read the object again and confirm before you delete.",
+                "hydra:method": "DELETE",
+                "hydra:possibleStatus": [
+                  { "@type": "hydra:Status", "hydra:statusCode": 204, "hydra:title": "Deleted" },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A version parameter and an If-Match header that differ"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a version parameter nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Browse Project",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Project.browse",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Project.browse",
+                "hydra:title": "Browse Project",
+                "hydra:description": "Browse the Project.",
+                "hydra:method": "GET",
+                "hydra:returns": { "@id": "hydra:Collection" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The requested page"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "An invalid filter/sort/facet property or operator"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Read a Project",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Project.read",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Project.read",
+                "hydra:title": "Read a Project",
+                "hydra:description": "Read the Project.",
+                "hydra:method": "GET",
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Project" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The matching object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "An unknown relationship in expand, more than three names, or more than 200 related objects"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Add a Project",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Project.add",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Project.add",
+                "hydra:title": "Add a Project",
+                "hydra:description": "Add the Project.",
+                "hydra:method": "POST",
+                "hydra:expects": { "@id": "api:Project.AddRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Project" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 201,
+                    "hydra:title": "The created object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A structural or SHACL validation failure"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Edit a Project",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Project.edit",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Project.edit",
+                "hydra:title": "Edit a Project",
+                "hydra:description": "Edit the Project. Replaces all of its properties. Send the version you read.",
+                "hydra:method": "PUT",
+                "hydra:expects": { "@id": "api:Project.EditRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Project" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The updated object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A structural/SHACL validation failure, or a body/If-Match version mismatch"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a body version nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Delete a Project",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Project.delete",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Project.delete",
+                "hydra:title": "Delete a Project",
+                "hydra:description": "Delete the Project. Send the version you read. If it is stale, read the object again and confirm before you delete.",
+                "hydra:method": "DELETE",
+                "hydra:possibleStatus": [
+                  { "@type": "hydra:Status", "hydra:statusCode": 204, "hydra:title": "Deleted" },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A version parameter and an If-Match header that differ"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a version parameter nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Fire Activate on a Project",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Project.fire.activate",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Project.fire.activate",
+                "hydra:title": "Fire Activate on a Project",
+                "hydra:description": "Fire Activate on the Project. This transition has an outbound action of kind webhook. Project must have an owner before it can be activated. Send the version you read.",
+                "hydra:method": "POST",
+                "hydra:expects": { "@id": "api:FireRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Project" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The object after the transition"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version, or the named transition is not available (no such transition, wrong current state, or its guard failed)"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a body version nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Fire Close on a Project",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Project.fire.close",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Project.fire.close",
+                "hydra:title": "Fire Close on a Project",
+                "hydra:description": "Fire Close on the Project. Send the version you read.",
+                "hydra:method": "POST",
+                "hydra:expects": { "@id": "api:FireRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Project" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The object after the transition"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version, or the named transition is not available (no such transition, wrong current state, or its guard failed)"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a body version nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Fire Hold on a Project",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Project.fire.hold",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Project.fire.hold",
+                "hydra:title": "Fire Hold on a Project",
+                "hydra:description": "Fire Hold on the Project. Send the version you read.",
+                "hydra:method": "POST",
+                "hydra:expects": { "@id": "api:FireRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Project" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The object after the transition"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version, or the named transition is not available (no such transition, wrong current state, or its guard failed)"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a body version nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Fire Resume on a Project",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Project.fire.resume",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Project.fire.resume",
+                "hydra:title": "Fire Resume on a Project",
+                "hydra:description": "Fire Resume on the Project. Send the version you read.",
+                "hydra:method": "POST",
+                "hydra:expects": { "@id": "api:FireRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Project" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The object after the transition"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version, or the named transition is not available (no such transition, wrong current state, or its guard failed)"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a body version nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Browse Task",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Task.browse",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Task.browse",
+                "hydra:title": "Browse Task",
+                "hydra:description": "Browse the Task.",
+                "hydra:method": "GET",
+                "hydra:returns": { "@id": "hydra:Collection" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The requested page"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "An invalid filter/sort/facet property or operator"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Read a Task",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Task.read",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Task.read",
+                "hydra:title": "Read a Task",
+                "hydra:description": "Read the Task.",
+                "hydra:method": "GET",
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Task" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The matching object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "An unknown relationship in expand, more than three names, or more than 200 related objects"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Add a Task",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Task.add",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Task.add",
+                "hydra:title": "Add a Task",
+                "hydra:description": "Add the Task.",
+                "hydra:method": "POST",
+                "hydra:expects": { "@id": "api:Task.AddRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Task" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 201,
+                    "hydra:title": "The created object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A structural or SHACL validation failure"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Edit a Task",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Task.edit",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Task.edit",
+                "hydra:title": "Edit a Task",
+                "hydra:description": "Edit the Task. Replaces all of its properties. Send the version you read.",
+                "hydra:method": "PUT",
+                "hydra:expects": { "@id": "api:Task.EditRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#Task" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The updated object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A structural/SHACL validation failure, or a body/If-Match version mismatch"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a body version nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Delete a Task",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:Task.delete",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "Task.delete",
+                "hydra:title": "Delete a Task",
+                "hydra:description": "Delete the Task. Send the version you read. If it is stale, read the object again and confirm before you delete.",
+                "hydra:method": "DELETE",
+                "hydra:possibleStatus": [
+                  { "@type": "hydra:Status", "hydra:statusCode": 204, "hydra:title": "Deleted" },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A version parameter and an If-Match header that differ"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a version parameter nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Browse WorkItem",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:WorkItem.browse",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "WorkItem.browse",
+                "hydra:title": "Browse WorkItem",
+                "hydra:description": "Browse the WorkItem.",
+                "hydra:method": "GET",
+                "hydra:returns": { "@id": "hydra:Collection" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The requested page"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "An invalid filter/sort/facet property or operator"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Read a WorkItem",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:WorkItem.read",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "WorkItem.read",
+                "hydra:title": "Read a WorkItem",
+                "hydra:description": "Read the WorkItem.",
+                "hydra:method": "GET",
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#WorkItem" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The matching object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "An unknown relationship in expand, more than three names, or more than 200 related objects"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Edit a WorkItem",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:WorkItem.edit",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "WorkItem.edit",
+                "hydra:title": "Edit a WorkItem",
+                "hydra:description": "Edit the WorkItem. Replaces all of its properties. Send the version you read.",
+                "hydra:method": "PUT",
+                "hydra:expects": { "@id": "api:WorkItem.EditRequest" },
+                "hydra:returns": { "@id": "https://sequeless.org/ns/ref#WorkItem" },
+                "hydra:possibleStatus": [
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 200,
+                    "hydra:title": "The updated object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A structural/SHACL validation failure, or a body/If-Match version mismatch"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a body version nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Delete a WorkItem",
+          "hydra:readable": true,
+          "hydra:writable": false,
+          "hydra:property": {
+            "@id": "api:WorkItem.delete",
+            "@type": "hydra:TemplatedLink",
+            "hydra:supportedOperation": [
+              {
+                "@type": "hydra:Operation",
+                "api:name": "WorkItem.delete",
+                "hydra:title": "Delete a WorkItem",
+                "hydra:description": "Delete the WorkItem. Send the version you read. If it is stale, read the object again and confirm before you delete.",
+                "hydra:method": "DELETE",
+                "hydra:possibleStatus": [
+                  { "@type": "hydra:Status", "hydra:statusCode": 204, "hydra:title": "Deleted" },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 400,
+                    "hydra:title": "A version parameter and an If-Match header that differ"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 404,
+                    "hydra:title": "No such type, or no such object"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 409,
+                    "hydra:title": "The stored object is not at the expected version"
+                  },
+                  {
+                    "@type": "hydra:Status",
+                    "hydra:statusCode": 428,
+                    "hydra:title": "Neither a version parameter nor an If-Match header was supplied"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "@id": "api:Deliverable.EditRequest",
+      "@type": "hydra:Class",
+      "hydra:title": "Deliverable edit request",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Version",
+          "hydra:property": {
+            "@id": "api:Deliverable.EditRequest.version",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "xsd:long" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "version"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Properties",
+          "hydra:property": {
+            "@id": "api:Deliverable.EditRequest.properties",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "api:Deliverable.Properties" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "properties"
+        }
+      ]
+    },
+    {
+      "@id": "api:Deliverable.Properties",
+      "@type": "hydra:Class",
+      "hydra:title": "Deliverable properties",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Title",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#title",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "title",
+          "hydra:readable": false,
+          "api:multiple": true
+        }
+      ]
+    },
+    {
+      "@id": "api:Person.AddRequest",
+      "@type": "hydra:Class",
+      "hydra:title": "Person add request",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Properties",
+          "hydra:property": {
+            "@id": "api:Person.AddRequest.properties",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "api:Person.Properties" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "properties"
+        }
+      ]
+    },
+    {
+      "@id": "api:Person.EditRequest",
+      "@type": "hydra:Class",
+      "hydra:title": "Person edit request",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Version",
+          "hydra:property": {
+            "@id": "api:Person.EditRequest.version",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "xsd:long" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "version"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Properties",
+          "hydra:property": {
+            "@id": "api:Person.EditRequest.properties",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "api:Person.Properties" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "properties"
+        }
+      ]
+    },
+    {
+      "@id": "api:Person.Properties",
+      "@type": "hydra:Class",
+      "hydra:title": "Person properties",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Name",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#name",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:required": true,
+          "hydra:writable": true,
+          "api:name": "name",
+          "hydra:readable": false,
+          "api:multiple": false
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Email",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#email",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "email",
+          "hydra:readable": false,
+          "api:multiple": true
+        }
+      ]
+    },
+    {
+      "@id": "api:Project.AddRequest",
+      "@type": "hydra:Class",
+      "hydra:title": "Project add request",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Properties",
+          "hydra:property": {
+            "@id": "api:Project.AddRequest.properties",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "api:Project.Properties" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "properties"
+        }
+      ]
+    },
+    {
+      "@id": "api:Project.EditRequest",
+      "@type": "hydra:Class",
+      "hydra:title": "Project edit request",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Version",
+          "hydra:property": {
+            "@id": "api:Project.EditRequest.version",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "xsd:long" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "version"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Properties",
+          "hydra:property": {
+            "@id": "api:Project.EditRequest.properties",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "api:Project.Properties" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "properties"
+        }
+      ]
+    },
+    {
+      "@id": "api:Project.Properties",
+      "@type": "hydra:Class",
+      "hydra:title": "Project properties",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Title",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#title",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "title",
+          "hydra:readable": false,
+          "api:multiple": true
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Has Task",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#hasTask",
+            "@type": "hydra:Link",
+            "rdfs:range": { "@id": "https://sequeless.org/ns/ref#Task" }
+          },
+          "hydra:writable": true,
+          "api:name": "hasTask",
+          "hydra:readable": false,
+          "api:multiple": true
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Status",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#status",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "status",
+          "hydra:readable": false,
+          "api:multiple": false
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Owner",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#owner",
+            "@type": "hydra:Link",
+            "rdfs:range": { "@id": "https://sequeless.org/ns/ref#Person" }
+          },
+          "hydra:writable": true,
+          "api:name": "owner",
+          "hydra:readable": false,
+          "api:multiple": false
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Description",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#description",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "description",
+          "hydra:readable": false,
+          "api:multiple": true
+        }
+      ]
+    },
+    {
+      "@id": "api:Task.AddRequest",
+      "@type": "hydra:Class",
+      "hydra:title": "Task add request",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Properties",
+          "hydra:property": {
+            "@id": "api:Task.AddRequest.properties",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "api:Task.Properties" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "properties"
+        }
+      ]
+    },
+    {
+      "@id": "api:Task.EditRequest",
+      "@type": "hydra:Class",
+      "hydra:title": "Task edit request",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Version",
+          "hydra:property": {
+            "@id": "api:Task.EditRequest.version",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "xsd:long" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "version"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Properties",
+          "hydra:property": {
+            "@id": "api:Task.EditRequest.properties",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "api:Task.Properties" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "properties"
+        }
+      ]
+    },
+    {
+      "@id": "api:Task.Properties",
+      "@type": "hydra:Class",
+      "hydra:title": "Task properties",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Title",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#title",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:required": true,
+          "hydra:writable": true,
+          "api:name": "title",
+          "hydra:readable": false,
+          "api:multiple": true
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Status",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#status",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "status",
+          "hydra:readable": false,
+          "api:multiple": false
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Priority",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#priority",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#integer" }
+          },
+          "hydra:writable": true,
+          "api:name": "priority",
+          "hydra:readable": false,
+          "api:multiple": false
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Assigned To",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#assignedTo",
+            "@type": "hydra:Link",
+            "rdfs:range": { "@id": "https://sequeless.org/ns/ref#Person" }
+          },
+          "hydra:writable": true,
+          "api:name": "assignedTo",
+          "hydra:readable": false,
+          "api:multiple": false
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Belongs To Project",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#belongsToProject",
+            "@type": "hydra:Link",
+            "rdfs:range": { "@id": "https://sequeless.org/ns/ref#Project" }
+          },
+          "hydra:writable": true,
+          "api:name": "belongsToProject",
+          "hydra:readable": false,
+          "api:multiple": false
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Estimated Hours",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#estimatedHours",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#decimal" }
+          },
+          "hydra:writable": true,
+          "api:name": "estimatedHours",
+          "hydra:readable": false,
+          "api:multiple": false
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Due Date",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#dueDate",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#date" }
+          },
+          "hydra:writable": true,
+          "api:name": "dueDate",
+          "hydra:readable": false,
+          "api:multiple": false
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Description",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#description",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "description",
+          "hydra:readable": false,
+          "api:multiple": true
+        }
+      ]
+    },
+    {
+      "@id": "api:WorkItem.EditRequest",
+      "@type": "hydra:Class",
+      "hydra:title": "WorkItem edit request",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Version",
+          "hydra:property": {
+            "@id": "api:WorkItem.EditRequest.version",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "xsd:long" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "version"
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Properties",
+          "hydra:property": {
+            "@id": "api:WorkItem.EditRequest.properties",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "api:WorkItem.Properties" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "properties"
+        }
+      ]
+    },
+    {
+      "@id": "api:WorkItem.Properties",
+      "@type": "hydra:Class",
+      "hydra:title": "WorkItem properties",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Title",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#title",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "title",
+          "hydra:readable": false,
+          "api:multiple": true
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Status",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#status",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "status",
+          "hydra:readable": false,
+          "api:multiple": false
+        },
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Description",
+          "hydra:property": {
+            "@id": "https://sequeless.org/ns/ref#description",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "http://www.w3.org/2001/XMLSchema#string" }
+          },
+          "hydra:writable": true,
+          "api:name": "description",
+          "hydra:readable": false,
+          "api:multiple": true
+        }
+      ]
+    },
+    {
+      "@id": "api:FireRequest",
+      "@type": "hydra:Class",
+      "hydra:title": "Fire request",
+      "hydra:supportedProperty": [
+        {
+          "@type": "hydra:SupportedProperty",
+          "hydra:title": "Expected version",
+          "hydra:property": {
+            "@id": "api:FireRequest.expectedVersion",
+            "@type": "rdf:Property",
+            "rdfs:range": { "@id": "xsd:long" }
+          },
+          "hydra:required": true,
+          "hydra:readable": false,
+          "hydra:writable": true,
+          "api:name": "expectedVersion"
+        }
+      ]
+    }
+  ]
+}
