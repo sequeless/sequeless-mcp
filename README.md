@@ -5,8 +5,8 @@ It is a TypeScript package for npm, named `@sequeless/mcp`.
 
 ## Use it
 
-The package is not published yet. It has no command yet, so the steps below do not work today.
-They show how a person who uses an MCP host will add the server.
+The package is not published yet, so `npx` cannot fetch it today. The `init` command is built, and the
+server is not: the entry that `init` writes starts nothing until the server is added.
 
 Run `init` in your project:
 
@@ -30,6 +30,10 @@ It writes this entry into `.mcp.json`:
   }
 }
 ```
+
+If the API needs a token, set the environment variable `SEQUELESS_API_TOKEN`. The file holds only its
+name. `init` keeps the other entries of an existing file. Its options are `--entrypoint <url>`,
+`--name <name>`, `--file <path>` and `--force`. See [`init`](docs/architecture.md#init).
 
 ## Status
 
