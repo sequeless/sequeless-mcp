@@ -172,8 +172,38 @@ a decision here.
 | `src/adapters/http` | `HttpPort` on `fetch`, the streaming reader, and the token and redirect rules. |
 | `src/adapters/mcp` | The three tools, the stdio transport and the result shape. |
 | `src/install` | The `init` command. |
-| `src/cli.ts` | The `bin`. Step 6 adds it. |
+| `src/cli.ts` | The `bin`. It dispatches `init`. Step 6 adds the server, which starts with no argument. |
 | `test/contracts` | Contract tests. |
+
+## `init`
+
+`sequeless-mcp init` writes one server entry into a `.mcp.json` file. The rules are in the proposal,
+"Install and `.mcp.json`", and the production spec settles that `init` never asks a question.
+`test/contracts/init-*.test.ts` holds the contracts. `src/install` uses only Node.js built-in modules.
+
+| Option | Default |
+|---|---|
+| `--entrypoint <url>` | `http://localhost:8080/api/entrypoint` |
+| `--name <name>` | `sequeless` |
+| `--file <path>` | `./.mcp.json` |
+| `--force` | off |
+
+The exit code is 0 on success, 1 when nothing could be changed, and 2 for wrong usage. With no
+argument the binary prints usage and exits with code 2, until step 6 adds the server.
+
+These points go beyond the proposal:
+
+- **Printed again.** The file is parsed and printed again. Every key and value stays, and so does the
+  indentation. Line breaks and spacing inside a line can change. A number that JavaScript cannot hold
+  exactly is rounded, and of two equal keys the last one stays.
+- **Refused files.** A file that does not hold a JSON object, or whose `mcpServers` is not an object,
+  is left as it is, like a file that is not valid JSON. `--force` does not override this.
+- **The old file.** The temporary file is beside the target, so the rename stays on one file system.
+  The new file keeps the permission bits of the old one. A symbolic link stays, and its target changes.
+- **No new directories.** `--file` in a directory that does not exist is an error.
+- **Token reminder.** `init` sends no request, so it cannot know whether the API needs a token. It
+  always prints the reminder, as a condition.
+- **Values.** An empty option value is wrong usage. The entry point is not checked further.
 
 ## Kept from the proposal
 
