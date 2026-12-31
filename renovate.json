@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>sequeless/sequeless-build"],
+  "packageRules": [
+    {
+      "description": "The MCP SDK is merged by a human, never automerged.",
+      "matchPackageNames": ["@modelcontextprotocol/server"],
+      "automerge": false
+    },
+    {
+      "description": "Do not propose a jsonld major. It is its own issue and PR.",
+      "matchPackageNames": ["jsonld"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}

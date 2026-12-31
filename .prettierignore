@@ -1,0 +1,8 @@
+# Markdown holds copied prose, and release-please writes CHANGELOG.md in its own style.
+*.md
+coverage/
+dist/
+package-lock.json
+# Copied unchanged from sequeless-template.
+.github/workflows/pr-title.yml
+commitlint.config.mjs
