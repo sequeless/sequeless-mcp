@@ -260,6 +260,22 @@ outcome of a call from the result of the port, the limit and the kind of the ope
 - **Body.** A request has a body, and `Content-Type: application/json`, when the operation expects a class.
   An empty object is still a body.
 
+## HTTP adapter
+
+`src/adapters/http/http-adapter.ts` is `HttpPort` on the `fetch` of Node.js. `createHttpAdapter` takes the
+entry point, the time for one request and the bearer token.
+
+- **Limit.** A BYOB reader takes at most `limit + 1` bytes from the body stream, then cancels the stream. A
+  default reader takes whole chunks, so it can pass the limit. The read buffer starts at 64 KiB and grows.
+- **Decoded bytes.** `fetch` decompresses a body, so the limit counts decoded bytes. `contentLength` is the
+  header as the server sent it, which is the compressed size of a compressed body.
+- **Token.** For the entry origin, the configured token replaces an `Authorization` header of the caller.
+  Without a token, that header passes. For every other origin, the adapter drops it.
+- **Timeout.** One time limit covers the request and the read of its body.
+- **Failures.** A `TransportError` has no cause, because an error of `fetch` can quote a header, and so the
+  token.
+- **One request.** The adapter follows no redirect and has no retry.
+
 ## Kept from the proposal
 
 Two rules of the proposal are easy to lose in a rewrite. Each needs a test.
