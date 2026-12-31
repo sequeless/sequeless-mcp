@@ -37,8 +37,8 @@ name. `init` keeps the other entries of an existing file. Its options are `--ent
 
 ## Status
 
-The repository is set up and holds no feature code. The package is before version 1.0.
-It is not published. It will be published to npm.
+The server is built. It has the three tools `discover_operations`, `describe_operation` and `call_operation`.
+The package is before version 1.0 and is not yet published. It will be published to npm.
 Versions come from `.release-please-manifest.json`, which holds no version yet.
 
 ## Build and test
