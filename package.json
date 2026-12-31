@@ -1,6 +1,6 @@
 {
   "name": "@sequeless/mcp",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "MCP server that discovers and calls the operations of a Sequeless API through Hydra",
   "license": "Apache-2.0",
   "repository": {
