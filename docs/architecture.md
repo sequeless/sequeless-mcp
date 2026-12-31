@@ -172,7 +172,7 @@ a decision here.
 | `src/adapters/http` | `HttpPort` on `fetch`, the streaming reader, and the token and redirect rules. |
 | `src/adapters/mcp` | The three tools, the stdio transport and the result shape. |
 | `src/install` | The `init` command. |
-| `src/cli.ts` | The `bin`. It dispatches `init`. Step 6 adds the server, which starts with no argument. |
+| `src/cli.ts` | The `bin`. With no argument it starts the server, and it dispatches `init`. |
 | `test/contracts` | Contract tests. |
 
 ## `init`
@@ -188,8 +188,7 @@ a decision here.
 | `--file <path>` | `./.mcp.json` |
 | `--force` | off |
 
-The exit code is 0 on success, 1 when nothing could be changed, and 2 for wrong usage. With no
-argument the binary prints usage and exits with code 2, until step 6 adds the server.
+The exit code of `init` is 0 on success, 1 when nothing could be changed, and 2 for wrong usage.
 
 These points go beyond the proposal:
 
@@ -275,6 +274,32 @@ entry point, the time for one request and the bearer token.
 - **Failures.** A `TransportError` has no cause, because an error of `fetch` can quote a header, and so the
   token.
 - **One request.** The adapter follows no redirect and has no retry.
+
+## MCP adapter and the binary
+
+`src/adapters/mcp` holds the three tools (`tools.ts`), the result shape (`result.ts`), the server
+(`server.ts`), the stdio transport (`stdio.ts`) and the configuration (`config.ts`). It imports
+`src/core/api`, the MCP SDK and nothing else. `src/cli.ts` wires the HTTP adapter, the core and the server.
+`test/contracts/mcp-*.test.ts` holds the contracts.
+
+These points go beyond the proposal:
+
+- **Arguments of a tool.** The SDK checks no arguments against a raw JSON Schema, so the adapter does. A
+  missing, unknown or mistyped argument is an error result with the extension `key`.
+- **Unknown tool.** It is a protocol error, `-32602`, because the request itself is wrong. An unknown
+  operation is an error result (decision 9).
+- **Binary.** No argument starts the server, `init` runs `init`, and every other argument prints usage and
+  exits with code 2. The server's modules load only on the server path, so `init` needs no dependency.
+- **Configuration.** The server reads it once, at start. A missing or malformed variable is one line on
+  standard error that names it, and exit code 1. The line never holds the value. An empty variable counts
+  as unset. The entry point must be an `http` or `https` URL. The numbers are whole: the time to live is 0
+  or more, where 0 keeps no catalogue, and the timeout and the result limit are 1 or more.
+- **Version.** The server reports the version in the `package.json` of the package.
+- **Logs.** Warnings of the catalogue and errors of the SDK go to standard error, one line each, behind
+  `sequeless-mcp:`.
+- **Closing standard input.** With a request to the API still open, the process stays until that request
+  ends or times out, then exits with code 0. The answer is lost, as decision 7 says. Seen with the packed
+  package on Node.js 26 on 2026-12-31. This is not the host check of decision 7, which is still to do.
 
 ## Kept from the proposal
 
