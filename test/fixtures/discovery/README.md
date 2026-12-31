@@ -1,6 +1,7 @@
 # Discovery fixtures
 
-Every document here is written by hand. None is captured from a running server.
+Every document in this folder is written by hand. The folder `captured` holds documents from a running
+server.
 
 The `entrypoint-*.json` and `apidoc-*.json` pairs come from the JavaScript prototype, where they were
 also written by hand, from the code of the prototype API. `api.ts` builds the documents that a single

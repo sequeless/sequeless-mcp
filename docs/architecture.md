@@ -467,3 +467,53 @@ The changelog entry for 9.0.0 names these breaking changes:
 
 The two tests of decision 2 pass without a change. The default document loader of the library still fetches,
 so `expand` still requires a loader from its caller.
+
+## Prototype run
+
+On 2026-12-31 the packed package ran against the API of sequeless-prototype at commit
+`2b48b197df56092029c1c6232e741ca48f15ac98`, with its reference Ontology and PostgreSQL 18, all local. The
+tarball of `main` at `200316a` was installed into an empty directory, and the installed binary was driven over
+stdio on Node.js 26.15.1. A local proxy between the two recorded what the API sent. The Sequeless libraries of
+the prototype were built from their release sources, not taken from GitHub Packages.
+
+Discovery built the catalogue with no warning. `discover_operations`, `describe_operation` of `Person.read`,
+`Person.add` and `Person.read` succeeded. The captured discovery documents are in
+`test/fixtures/discovery/captured`. No transition was fired.
+
+### Headers
+
+| Response | `Location` | `ETag` | `Content-Length` |
+|---|---|---|---|
+| `Person.add`, 201 | `/api/objects/Person/<id>` (relative) | `"1"` | not sent |
+| `Person.read`, 200 | not sent | `"1"` | not sent |
+| `Person.edit`, 409 | not sent | not sent | not sent |
+
+Every response was sent with `Transfer-Encoding: chunked`, and none had `Content-Encoding`. The discovery
+documents had `Cache-Control: private`, `Vary: Authorization` and no `ETag`.
+
+### Stale edit
+
+The object was at version 1, and the edit sent version 99. The result was an error:
+
+```json
+{ "ok": false, "error": { "title": "Stale object version", "detail": "Stale version for ObjectId[value=<id>]: expected 99", "expectedVersion": 99 } }
+```
+
+### Size limit
+
+With `SEQUELESS_MCP_MAX_RESULT_BYTES=10`:
+
+- A read of a 501 byte object was an error with the title "The result is too large", the detail of decision 10
+  and `limitBytes: 10`. It had no `sizeBytes`, because the API sent no `Content-Length`. Against this API a
+  caller therefore does not learn the size.
+- An add was a success: `ok: true`, "The change was saved. The result is too large to show. Do not repeat the
+  call.", the `id` from `Location` and `version: 1` from `ETag`.
+
+Discovery still worked, with documents of 14,030 and 44,026 bytes, because it has its own limit.
+
+### Defects
+
+- **In the prototype.** An edit with `version: 0` gets status 500 and an error body that is not a problem
+  document. The log shows an unhandled `IllegalArgumentException`: "Update expectedVersion must be at least 1".
+  The package reported "The request failed.", as decision 9 says.
+- **In this package.** None was found.
