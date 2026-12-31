@@ -24,7 +24,7 @@ jobs:
           node-version-file: ${{ matrix.node == '.nvmrc' && '.nvmrc' || '' }}
           node-version: ${{ matrix.node != '.nvmrc' && matrix.node || '' }}
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run verify
 
   commits:
@@ -39,7 +39,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Lint the commit messages
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
