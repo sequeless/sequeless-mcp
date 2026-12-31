@@ -85,7 +85,11 @@ function operation(spec: OperationSpec): object {
 
 /** The entry point and the ApiDocumentation that hold the given operations and classes. */
 export function documents(operations: OperationSpec[], classes: ClassSpec[] = []) {
-  const links = Map.groupBy(operations, (spec) => spec.link ?? spec.name);
+  const links = new Map<string, OperationSpec[]>();
+  for (const spec of operations) {
+    const link = spec.link ?? spec.name;
+    links.set(link, [...(links.get(link) ?? []), spec]);
+  }
   const entry: Record<string, unknown> = {
     '@context': context,
     '@type': ['hydra:Resource', 'api:EntryPoint'],

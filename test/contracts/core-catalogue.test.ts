@@ -84,7 +84,14 @@ test('classes that refer to each other end at the class already on the path', as
     properties: {
       parent: { anyOf: [{ description: 'A value of type Node properties.' }, {}] },
       peer: {
-        anyOf: [{ properties: { back: { anyOf: [{ description: expect.any(String) }, {}] } } }, {}],
+        anyOf: [
+          {
+            properties: {
+              back: { anyOf: [{ description: 'A value of type Node properties.' }, {}] },
+            },
+          },
+          {},
+        ],
       },
     },
   });
