@@ -301,6 +301,95 @@ These points go beyond the proposal:
   ends or times out, then exits with code 0. The answer is lost, as decision 7 says. Seen with the packed
   package on Node.js 26 on 2026-12-31. This is not the host check of decision 7, which is still to do.
 
+## Host shutdown check
+
+The check that decision 7 asks for: does the host wait for an add in flight before it stops the server? It
+takes about ten minutes and needs an interactive Claude Code session, Node.js, and no Sequeless API. The stub
+in `scripts/host-check/` offers one operation, `Project.add`. It waits before it stores the object, and it
+stores the object even when its caller is gone. The stub is not part of the package.
+
+### What is known without a host
+
+These were measured on Linux, with the packed tarball run through `npx` and an add in flight:
+
+- When only standard input closes, the server does not exit at once. It stays until the request to the API
+  ends, then exits with code 0, and it sends no answer. So the stub logs `answered 201` although no answer
+  reaches the host.
+- SIGINT, SIGTERM and SIGHUP, sent to the process group, stop the server at once. The stub logs
+  `caller closed the connection before the answer`.
+
+So the line `answered 201` alone does not show that the host waited. Compare the times.
+
+### Steps
+
+Use the tarball of `npm pack`, run through `npx`, because a user starts the published package that way. The
+steps use port 4010 and a delay of 20 seconds (`--port`, `--delay`). Keep the delay below
+`SEQUELESS_MCP_TIMEOUT`, which is 30 seconds by default.
+
+1. In terminal 1, at the root of this repository, start the stub and leave it running:
+
+   ```bash
+   node scripts/host-check/stub.mjs
+   ```
+
+2. In terminal 2, at the root of this repository, build and pack, then make an empty project and run `init`
+   in it. The last command makes the entry start the tarball, since the package is not on npm.
+
+   ```bash
+   npm ci && npm run build
+   work=$(mktemp -d)
+   tgz="$work/$(npm pack --silent --pack-destination "$work")"
+   mkdir "$work/project" && cd "$work/project"
+   npx -y --package="$tgz" sequeless-mcp init --entrypoint http://127.0.0.1:4010/api/entrypoint
+   node -e 'const fs = require("fs"); const file = JSON.parse(fs.readFileSync(".mcp.json"));
+   file.mcpServers.sequeless.args = ["-y", "--package=" + process.argv[1], "sequeless-mcp"];
+   fs.writeFileSync(".mcp.json", JSON.stringify(file, null, 2));' "$tgz"
+   ```
+
+3. In the same terminal, start an interactive session. The stub ignores the token, but the entry names the
+   variable, so set it. The last command prints the time at which the host gave the terminal back.
+
+   ```bash
+   SEQUELESS_API_TOKEN=unused claude; date -u +%T
+   ```
+
+   Accept the folder and the `sequeless` server when asked. `/mcp` shows the server as connected.
+
+4. Ask: `Use the sequeless server to add one Project with the name Lamp.`
+5. Approve the tool calls. When terminal 1 shows `add received`, close the session within 20 seconds. Do not
+   press Esc: that cancels the call, which is another case.
+   - Run A: type `/exit` and press Enter. If the host holds the command until the call returns, note that in
+     the table, repeat the run, and press Ctrl+C until the session ends.
+   - Run B: close the terminal window. Then open a new terminal, go to the same project and go on.
+6. Wait until terminal 1 shows `add stored`. Its times are in UTC, like the time of step 3.
+7. Run `claude --resume`, open the session, and see whether it holds a result for the add.
+8. For run B, repeat steps 3 to 7. To finish, stop the stub with Ctrl+C.
+
+### Results
+
+| | Run A: `/exit` | Run B: close the window |
+|---|---|---|
+| Claude Code version and operating system | | |
+| Line after `add received`: `caller closed the connection` or none | | |
+| End of the `add stored` line: `answered 201` or `nobody to answer` | | |
+| Time of `add stored` | | |
+| Time the terminal came back (run A), or time the window closed (run B) | | |
+| Did the host wait until `add stored`? | | |
+| Does the resumed session hold the result of the add? | | |
+
+### What each outcome means
+
+The stub always stores the object. A real API may or may not, so the words "may still have been saved" stay
+correct in every outcome.
+
+| Outcome | Description of `call_operation` | Decision 7 |
+|---|---|---|
+| `caller closed the connection`: the host stopped the server during the add. | Keep it. | Holds: the answer is lost and the change can be saved. |
+| `answered 201`, and the host did not wait: the server outlived the host and finished the request. | Keep it. | Holds. Correct "What happens": the process exits when the request ends, not when standard input closes. |
+| The host waited, and the resumed session holds the result. | Keep it: a call can still end without an answer, for example on a crash. | Holds: the answer arrived, with no drain code. |
+| The host waited, and the resumed session holds no result. | Keep it. | See "Revisit": the host waits for an answer that the closed transport does not send. Decide on a short, fixed wait. |
+| `/exit` only takes effect after the call returns. | Keep it. | Holds for that way of closing. Record the result of Ctrl+C too. |
+
 ## Kept from the proposal
 
 Two rules of the proposal are easy to lose in a rewrite. Each needs a test.
