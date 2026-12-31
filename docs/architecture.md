@@ -246,6 +246,20 @@ These points go beyond the proposal:
 - **Redirects.** The result of the port names no final URL, so relative IRIs resolve against the URL that
   the core asked for.
 
+## Results and the operations facade
+
+`operations.ts` is the facade that an adapter calls: `discover`, `describe` and `call`. `result.ts` decides the
+outcome of a call from the result of the port, the limit and the kind of the operation.
+
+- **Kinds.** An operation with the method GET is a read. Every other operation is a write.
+- **Saved write.** The `id` is the last path segment of the `Location` header. With no such header, it is the
+  value that the caller gave for the template variable `id`. The `version` is the number in the `ETag` header.
+  A header that is absent or that does not hold such a value gives no member.
+- **Size.** `sizeBytes` is the `Content-Length`, and only when there is no `Content-Encoding` header.
+- **Status.** Only a status from 200 to 299 is a success.
+- **Body.** A request has a body, and `Content-Type: application/json`, when the operation expects a class.
+  An empty object is still a body.
+
 ## Kept from the proposal
 
 Two rules of the proposal are easy to lose in a rewrite. Each needs a test.

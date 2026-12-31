@@ -92,6 +92,7 @@ describe('a saved write over the limit', () => {
     ['no headers', {}],
     ['an ETag that is not a number', { etag: '"abc"' }],
     ['a Location that is not an address', { location: 'http://[' }],
+    ['an empty Location', { location: '' }],
   ])('invents nothing with %s', (_name, headers) => {
     expect(shapeResult(over(201, headers), write)).toEqual({ ok: true, message: SAVED });
   });
