@@ -37,7 +37,12 @@ async function startStub() {
 }
 
 const time = (out: string, line: string) =>
-  Date.parse(out.split('\n').find((text) => text.includes(line))?.split(' ')[0] ?? '');
+  Date.parse(
+    out
+      .split('\n')
+      .find((text) => text.includes(line))
+      ?.split(' ')[0] ?? '',
+  );
 
 test('the built server adds an object to the host check stub, which logs the arrival and then, after the delay, the store', async () => {
   const stub = await startStub();
