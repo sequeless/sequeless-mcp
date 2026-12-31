@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { OperationError } from '../api/index.js';
+import { OperationError, type JsonSchema } from '../api/index.js';
 import {
   documents,
   entrypointUrl,
@@ -177,7 +177,7 @@ test('an operation with no variables and no body has an empty object schema', as
 });
 
 describe('the input of a call is checked for its keys only', () => {
-  const schema = {
+  const schema: JsonSchema = {
     type: 'object',
     properties: { id: { type: 'string' }, version: { type: 'integer' } },
   };
