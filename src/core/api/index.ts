@@ -46,6 +46,22 @@ export interface ErrorBody {
   [extension: string]: unknown;
 }
 
+/** The outcome of a call. */
+export type CallOutcome =
+  | { ok: true; result: unknown }
+  /** A change that was saved, with a result that is too large to show. */
+  | { ok: true; message: string; id?: string; version?: number }
+  | { ok: false; error: ErrorBody };
+
+export interface Operations {
+  /** Rejects with an `OperationError`. */
+  discover(query?: DiscoverQuery): Promise<OperationPage>;
+  /** Rejects with an `OperationError`. */
+  describe(name: string): Promise<OperationDescription>;
+  /** A failure of the call is an outcome, not a rejection. */
+  call(name: string, input?: Readonly<Record<string, unknown>>): Promise<CallOutcome>;
+}
+
 /** A failure that the caller of the core can show as it is. */
 export class OperationError extends Error {
   constructor(readonly error: ErrorBody) {
