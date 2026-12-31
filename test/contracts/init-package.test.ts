@@ -53,16 +53,11 @@ test('init never asks a question, even in an interactive shell', async () => {
   expect(first.out + second.err + forced.out).not.toContain('?');
 });
 
-test.each([
-  ['no argument', []],
-  ['an unknown command', ['serve-all']],
-])(
-  'the binary prints usage to standard error and exits with code 2 for %s',
-  async (_case, args) => {
-    const result = await binary(args);
+// With no argument the binary starts the server: see mcp-bin.test.ts.
+test('the binary prints usage to standard error and exits with code 2 for an unknown command', async () => {
+  const result = await binary(['serve-all']);
 
-    expect(result.code).toBe(2);
-    expect(result.err).toContain('Usage: sequeless-mcp init');
-    expect(result.out).toBe('');
-  },
-);
+  expect(result.code).toBe(2);
+  expect(result.err).toContain('Usage: sequeless-mcp init');
+  expect(result.out).toBe('');
+});
