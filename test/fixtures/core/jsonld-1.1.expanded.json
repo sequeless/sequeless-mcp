@@ -1,0 +1,11 @@
+[
+  {
+    "@id": "https://api.example.org/doc/operations/add",
+    "@type": ["https://example.org/ns#Operation"],
+    "https://example.org/ns#title": [{ "@value": "Add a project" }],
+    "https://example.org/ns#method": [{ "@value": "POST" }],
+    "https://example.org/ns#expects": [
+      { "https://example.org/ns#classTitle": [{ "@value": "Project" }] }
+    ]
+  }
+]

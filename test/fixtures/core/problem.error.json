@@ -1,0 +1,10 @@
+{
+  "title": "Stale object version",
+  "detail": "Stale version: expected 4",
+  "expectedVersion": 4,
+  "reason": "stale",
+  "retryable": false,
+  "currentVersion": null,
+  "fields": ["name", { "name": "owner" }],
+  "conflict": { "status": "open", "owner": { "type": "User" } }
+}
